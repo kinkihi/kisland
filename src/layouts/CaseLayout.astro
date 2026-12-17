@@ -1,0 +1,222 @@
+---
+import BaseLayout from './BaseLayout.astro';
+import MediaPlaceholder from '../components/MediaPlaceholder.astro';
+import Reveal from '../components/Reveal';
+import type { CaseStudy } from '../content/types';
+import { withBase } from '../lib/paths';
+
+interface Props {
+  study: CaseStudy;
+}
+
+const { study } = Astro.props;
+const title = `${study.product} — ${study.title} · Kisland`;
+---
+
+<BaseLayout title={title} description={study.summary}>
+  <article class="case">
+    <header class="case-hero container-pad">
+      <Reveal client:visible>
+        <p class="eyebrow">{study.product}</p>
+        <h1 class="display case-hero__title text-balance">{study.title}</h1>
+        <p class="case-hero__summary muted text-balance">{study.summary}</p>
+        <dl class="case-meta">
+          <div>
+            <dt>角色</dt>
+            <dd>{study.role}</dd>
+          </div>
+          <div>
+            <dt>时间</dt>
+            <dd>{study.timeline}</dd>
+          </div>
+          <div>
+            <dt>状态</dt>
+            <dd>{study.status}</dd>
+          </div>
+        </dl>
+      </Reveal>
+    </header>
+
+    <div class="case-hero-media">
+      <Reveal client:visible y={40}>
+        <MediaPlaceholder media={study.heroMedia} priority class="case-hero-media__slot" />
+      </Reveal>
+    </div>
+
+    {
+      study.metrics.length > 0 && (
+        <section class="container-pad case-metrics" aria-label="占位指标">
+          <Reveal client:visible>
+            <p class="eyebrow">Metrics · Placeholder</p>
+            <div class="case-metrics__grid">
+              {study.metrics.map((m) => (
+                <div class="case-metric">
+                  <p class="case-metric__label">{m.label}</p>
+                  <p class="display case-metric__value">{m.value}</p>
+                  <p class="case-metric__note faint">{m.note}</p>
+                </div>
+              ))}
+            </div>
+          </Reveal>
+        </section>
+      )
+    }
+
+    <div class="container-pad case-body">
+      {
+        study.sections.map((section, i) => (
+          <section class="case-section">
+            <Reveal client:visible delay={0.05 * i}>
+              <h2 class="display case-section__title">{section.heading}</h2>
+              {section.body.map((p) => (
+                <p class="case-section__p muted">{p}</p>
+              ))}
+              {section.media && (
+                <MediaPlaceholder media={section.media} class="case-section__media" />
+              )}
+            </Reveal>
+          </section>
+        ))
+      }
+    </div>
+
+    {
+      study.next && (
+        <div class="container-pad case-next">
+          <Reveal client:visible>
+            <a class="cta cta-ghost" href={withBase(study.next.href)}>
+              {study.next.label}
+              <span aria-hidden="true">→</span>
+            </a>
+          </Reveal>
+        </div>
+      )
+    }
+  </article>
+</BaseLayout>
+
+<style>
+  .case-hero {
+    padding-top: clamp(3rem, 8vw, 5.5rem);
+    padding-bottom: clamp(2rem, 5vw, 3rem);
+  }
+
+  .case-hero__title {
+    margin: 0.85rem 0 0;
+    max-width: 18ch;
+    font-size: clamp(2.4rem, 6vw, 4.4rem);
+  }
+
+  .case-hero__summary {
+    margin: 1.25rem 0 0;
+    max-width: 40rem;
+    font-size: clamp(1.05rem, 2vw, 1.25rem);
+    line-height: 1.6;
+  }
+
+  .case-meta {
+    display: grid;
+    gap: 1.25rem;
+    margin: 2.5rem 0 0;
+    padding: 0;
+  }
+
+  @media (min-width: 720px) {
+    .case-meta {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 2rem;
+    }
+  }
+
+  .case-meta dt {
+    font-size: 0.72rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--color-ink-faint);
+  }
+
+  .case-meta dd {
+    margin: 0.4rem 0 0;
+    font-size: 0.95rem;
+    line-height: 1.45;
+  }
+
+  .case-hero-media {
+    width: 100%;
+  }
+
+  .case-hero-media__slot {
+    width: 100%;
+    min-height: min(52vh, 28rem);
+  }
+
+  .case-metrics {
+    padding-top: clamp(3rem, 7vw, 5rem);
+  }
+
+  .case-metrics__grid {
+    display: grid;
+    gap: 1.5rem;
+    margin-top: 1.5rem;
+  }
+
+  @media (min-width: 720px) {
+    .case-metrics__grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 2rem;
+    }
+  }
+
+  .case-metric {
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--color-line);
+  }
+
+  .case-metric__label {
+    margin: 0;
+    font-size: 0.85rem;
+    color: var(--color-ink-muted);
+  }
+
+  .case-metric__value {
+    margin: 0.5rem 0 0;
+    font-size: clamp(2.4rem, 5vw, 3.6rem);
+  }
+
+  .case-metric__note {
+    margin: 0.75rem 0 0;
+    font-size: 0.88rem;
+    line-height: 1.5;
+    max-width: 28rem;
+  }
+
+  .case-body {
+    padding-top: clamp(3rem, 8vw, 5.5rem);
+    padding-bottom: clamp(2rem, 5vw, 3rem);
+  }
+
+  .case-section {
+    max-width: 42rem;
+    padding-bottom: clamp(2.5rem, 6vw, 4rem);
+  }
+
+  .case-section__title {
+    margin: 0 0 1rem;
+    font-size: clamp(1.6rem, 3vw, 2.2rem);
+  }
+
+  .case-section__p {
+    margin: 0 0 1rem;
+    font-size: 1.05rem;
+    line-height: 1.7;
+  }
+
+  .case-section__media {
+    margin-top: 1.75rem;
+    width: min(100%, 42rem);
+  }
+
+  .case-next {
+    padding-bottom: clamp(3rem, 8vw, 5rem);
+  }
+</style>

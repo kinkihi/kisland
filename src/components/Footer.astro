@@ -1,0 +1,80 @@
+---
+import { content } from '../content';
+import { withBase } from '../lib/paths';
+
+const { footer } = content.home;
+---
+
+<footer id="contact" class="site-footer">
+  <div class="container-pad site-footer__inner">
+    <div class="site-footer__about">
+      <p class="eyebrow">About</p>
+      <p class="site-footer__copy text-balance">{footer.about}</p>
+    </div>
+    <div class="site-footer__contact">
+      <p class="eyebrow">{footer.contactLabel}</p>
+      <ul>
+        {
+          footer.contacts.map((c) => (
+            <li>
+              <a class="link-quiet" href={withBase(c.href)}>
+                {c.label}
+              </a>
+              {c.note && <span class="faint"> — {c.note}</span>}
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </div>
+  <div class="container-pad">
+    <hr class="rule" />
+    <p class="site-footer__note faint">{footer.note}</p>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    padding: clamp(4rem, 10vw, 7rem) 0 clamp(2.5rem, 5vw, 3.5rem);
+  }
+
+  .site-footer__inner {
+    display: grid;
+    gap: 2.5rem;
+    padding-bottom: 2.5rem;
+  }
+
+  @media (min-width: 800px) {
+    .site-footer__inner {
+      grid-template-columns: 1.4fr 1fr;
+      gap: 4rem;
+    }
+  }
+
+  .site-footer__copy {
+    margin: 1rem 0 0;
+    max-width: 36rem;
+    font-size: clamp(1.05rem, 2vw, 1.25rem);
+    line-height: 1.55;
+  }
+
+  .site-footer__contact ul {
+    list-style: none;
+    margin: 1rem 0 0;
+    padding: 0;
+    display: grid;
+    gap: 0.75rem;
+  }
+
+  .site-footer__contact a {
+    font-size: 1.05rem;
+    font-weight: 540;
+  }
+
+  .site-footer__note {
+    margin: 1.25rem 0 0;
+    font-size: 0.82rem;
+    line-height: 1.5;
+    max-width: 48rem;
+  }
+</style>
