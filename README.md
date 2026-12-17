@@ -9,7 +9,7 @@ npm install
 npm run dev
 ```
 
-开发服务器默认：`http://localhost:4321/kisland/`（因配置了 GitHub Pages 的 `base`）。
+开发服务器默认：`http://localhost:4321/`。
 
 ```bash
 npm run build    # 输出到 dist/
@@ -32,14 +32,15 @@ npm run preview  # 预览构建结果
 
 ## 部署
 
-`npm run build` 产出纯静态 `dist/`，适合：
+目标宿主：**Vercel**（项目 `kisland`，team `kisland-projects`，已关联本仓库，Framework Preset: Astro）。
 
-| 平台 | 说明 |
-| --- | --- |
-| GitHub Pages | 已设 `site` + `base: '/kisland'`（可用环境变量 `PUBLIC_BASE_PATH` 覆盖） |
-| Vercel / Cloudflare Pages | 将 `PUBLIC_BASE_PATH=/` 或改 `astro.config.mjs` 的 `base` 为 `'/'`，构建命令 `npm run build`，输出目录 `dist` |
+- 构建命令：`npm run build`（即 `astro build`）
+- 输出目录：`dist/`
+- `astro` 在 `dependencies` 中，Vercel 可直接执行构建
+- 站点从根路径 `/` 提供（`astro.config.mjs` 未设置 `base`）
+- 生产域名确定后，可在 `astro.config.mjs` 设置 `site: 'https://…'`
 
-本仓库当前不自动发布；合并与部署由仓库所有者决定。
+也可用同一静态产物部署到 Cloudflare Pages 等根路径宿主。
 
 ## 技术栈
 
