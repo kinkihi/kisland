@@ -1,0 +1,21 @@
+---
+import type { MediaPlaceholder as MediaPlaceholderType } from '../content/types';
+
+interface Props {
+  media: MediaPlaceholderType;
+  class?: string;
+  priority?: boolean;
+}
+
+const { media, class: className = '', priority = false } = Astro.props;
+const aspect = media.aspect ?? '16/9';
+---
+
+<figure
+  class:list={['media-slot', className]}
+  style={`aspect-ratio: ${aspect};`}
+  data-priority={priority ? 'true' : undefined}
+>
+  <span class="media-slot__kind">{media.kind === 'video' ? 'Video' : 'Image'}</span>
+  <figcaption class="media-slot__label">{media.label}</figcaption>
+</figure>

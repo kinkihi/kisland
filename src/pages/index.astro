@@ -1,0 +1,359 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import MediaPlaceholder from '../components/MediaPlaceholder.astro';
+import Reveal from '../components/Reveal';
+import MagneticLink from '../components/MagneticLink';
+import { content } from '../content';
+import { withBase } from '../lib/paths';
+
+const { hero, render, arco, lite, lab } = content.home;
+---
+
+<BaseLayout>
+  <!-- 1. Hero: brand + one-line role -->
+  <section class="hero" aria-label="简介">
+    <div class="hero__plane" aria-hidden="true"></div>
+    <div class="container-pad hero__content">
+      <Reveal client:load y={20}>
+        <p class="hero__brand display">{hero.brand}</p>
+      </Reveal>
+      <Reveal client:load delay={0.08} y={24}>
+        <h1 class="hero__headline display text-balance">{hero.headline}</h1>
+      </Reveal>
+      <Reveal client:load delay={0.16} y={24}>
+        <p class="hero__support muted text-balance">{hero.support}</p>
+      </Reveal>
+      <Reveal client:load delay={0.24} y={18}>
+        <div class="hero__cta">
+          <MagneticLink client:load href={hero.primaryCta.href} className="cta">
+            {hero.primaryCta.label}
+          </MagneticLink>
+          <MagneticLink
+            client:load
+            href={hero.secondaryCta.href}
+            className="cta cta-ghost"
+          >
+            {hero.secondaryCta.label}
+          </MagneticLink>
+        </div>
+      </Reveal>
+      <p class="hero__byline faint">
+        {content.owner.name}
+        <span aria-hidden="true"> · </span>
+        {content.owner.nameEn}
+        <span aria-hidden="true"> · </span>
+        {content.owner.role} at {content.owner.org}
+      </p>
+    </div>
+  </section>
+
+  <div id="work" class="work-anchor" tabindex="-1"></div>
+
+  <!-- 2. Render video case -->
+  <section class="feature feature--render" aria-labelledby="render-title">
+    <div class="container-pad feature__intro">
+      <Reveal client:visible>
+        <p class="eyebrow">{render.eyebrow}</p>
+        <h2 id="render-title" class="display feature__title text-balance">
+          {render.title}
+        </h2>
+        <p class="feature__body muted text-balance">{render.body}</p>
+        <a class="feature__link link-quiet" href={withBase(render.href)}>
+          阅读案例
+          <span aria-hidden="true"> →</span>
+        </a>
+      </Reveal>
+    </div>
+    <Reveal client:visible y={36}>
+      <a class="feature__media-link" href={withBase(render.href)} aria-label="进入 Render 案例">
+        <MediaPlaceholder media={render.media} class="feature__media" />
+      </a>
+    </Reveal>
+  </section>
+
+  <!-- 3. Arco canvas case -->
+  <section class="feature feature--arco" aria-labelledby="arco-title">
+    <div class="container-pad feature__split">
+      <Reveal client:visible className="feature__copy">
+        <p class="eyebrow">{arco.eyebrow}</p>
+        <h2 id="arco-title" class="display feature__title text-balance">
+          {arco.title}
+        </h2>
+        <p class="feature__body muted text-balance">{arco.body}</p>
+        <a class="feature__link link-quiet" href={withBase(arco.href)}>
+          阅读案例
+          <span aria-hidden="true"> →</span>
+        </a>
+      </Reveal>
+      <Reveal client:visible delay={0.1} y={32} className="feature__aside">
+        <a href={withBase(arco.href)} aria-label="进入 Arco 案例">
+          <MediaPlaceholder media={arco.media} class="feature__media feature__media--inset" />
+        </a>
+      </Reveal>
+    </div>
+  </section>
+
+  <!-- 4. Lite short case -->
+  <section class="lite" aria-labelledby="lite-title">
+    <div class="container-pad">
+      <Reveal client:visible>
+        <p class="eyebrow">{lite.eyebrow}</p>
+        <h2 id="lite-title" class="display lite__title text-balance">{lite.title}</h2>
+        <p class="lite__body muted text-balance">{lite.body}</p>
+        <a class="cta cta-ghost" href={withBase(lite.href)}>
+          查看短案例
+          <span aria-hidden="true">→</span>
+        </a>
+      </Reveal>
+    </div>
+  </section>
+
+  <!-- Lab teaser -->
+  <section class="lab-teaser" aria-labelledby="lab-title">
+    <div class="container-pad">
+      <Reveal client:visible>
+        <p class="eyebrow">{lab.eyebrow}</p>
+        <h2 id="lab-title" class="display lab-teaser__title">{lab.title}</h2>
+        <ul class="lab-teaser__list">
+          {
+            lab.items.map((item) => (
+              <li>
+                <a class="lab-teaser__item" href={withBase(item.href)}>
+                  <span class="lab-teaser__name display">{item.title}</span>
+                  <span class="badge">{item.badge}</span>
+                  <span class="lab-teaser__summary muted">{item.summary}</span>
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </Reveal>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .hero {
+    position: relative;
+    min-height: calc(100svh - var(--header-h));
+    display: grid;
+    align-items: end;
+    padding-bottom: clamp(2.5rem, 6vw, 4rem);
+    overflow: hidden;
+  }
+
+  .hero__plane {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    background:
+      linear-gradient(
+        180deg,
+        transparent 40%,
+        color-mix(in oklab, var(--color-surface) 92%, transparent) 100%
+      ),
+      radial-gradient(55% 48% at 82% 22%, rgba(255, 214, 150, 0.35), transparent 62%),
+      radial-gradient(50% 42% at 18% 70%, rgba(90, 120, 150, 0.22), transparent 68%),
+      linear-gradient(125deg, #d5e0ea 0%, #c8d4d0 45%, #ddd4c6 100%);
+  }
+
+  .hero__plane::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(105deg, transparent 48%, rgba(16, 18, 24, 0.04) 48.2%, transparent 52%),
+      linear-gradient(90deg, transparent 62%, rgba(255, 255, 255, 0.22) 72%, transparent 88%);
+    opacity: 0.9;
+  }
+
+  .hero__plane::after {
+    content: "";
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    width: min(58vw, 40rem);
+    height: min(70%, 28rem);
+    background:
+      linear-gradient(180deg, rgba(255, 255, 255, 0.08), transparent 30%),
+      linear-gradient(90deg, transparent, rgba(16, 18, 24, 0.06) 2px, transparent 2px),
+      linear-gradient(
+        180deg,
+        transparent 0%,
+        rgba(90, 110, 125, 0.18) 35%,
+        rgba(70, 88, 100, 0.28) 100%
+      );
+    clip-path: polygon(28% 100%, 42% 18%, 58% 18%, 72% 100%, 100% 100%, 100% 0, 18% 0, 0 100%);
+    opacity: 0.55;
+  }
+
+  .hero__content {
+    position: relative;
+    z-index: 1;
+    padding-top: clamp(4rem, 12vw, 8rem);
+  }
+
+  .hero__brand {
+    margin: 0;
+    font-size: clamp(3.2rem, 10vw, 7rem);
+    line-height: 0.92;
+  }
+
+  .hero__headline {
+    margin: 1.4rem 0 0;
+    max-width: 16ch;
+    font-size: clamp(1.55rem, 3.4vw, 2.35rem);
+    font-weight: 600;
+    letter-spacing: -0.03em;
+    line-height: 1.2;
+  }
+
+  .hero__support {
+    margin: 1.2rem 0 0;
+    max-width: 38rem;
+    font-size: clamp(1rem, 1.8vw, 1.15rem);
+    line-height: 1.65;
+  }
+
+  .hero__cta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 2rem;
+  }
+
+  .hero__byline {
+    margin: 2rem 0 0;
+    font-size: 0.85rem;
+  }
+
+  .work-anchor {
+    scroll-margin-top: calc(var(--header-h) + 1rem);
+  }
+
+  .feature {
+    padding: clamp(4rem, 10vw, 7rem) 0;
+  }
+
+  .feature__intro {
+    margin-bottom: clamp(1.75rem, 4vw, 2.5rem);
+  }
+
+  .feature__title {
+    margin: 0.85rem 0 0;
+    max-width: 18ch;
+    font-size: clamp(1.9rem, 4.5vw, 3.3rem);
+  }
+
+  .feature__body {
+    margin: 1.1rem 0 0;
+    max-width: 38rem;
+    font-size: 1.05rem;
+    line-height: 1.65;
+  }
+
+  .feature__link {
+    display: inline-block;
+    margin-top: 1.25rem;
+    font-weight: 560;
+    text-decoration: none;
+  }
+
+  .feature__media-link {
+    display: block;
+    text-decoration: none;
+    transition: transform 0.5s var(--ease-out);
+  }
+
+  .feature__media-link:hover {
+    transform: scale(1.01);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .feature__media-link:hover {
+      transform: none;
+    }
+  }
+
+  .feature__media {
+    width: 100%;
+  }
+
+  .feature__split {
+    display: grid;
+    gap: clamp(2rem, 5vw, 4rem);
+    align-items: center;
+  }
+
+  @media (min-width: 900px) {
+    .feature__split {
+      grid-template-columns: 1fr 1.15fr;
+    }
+  }
+
+  .feature__media--inset {
+    width: 100%;
+  }
+
+  .lite {
+    padding: clamp(3.5rem, 9vw, 6rem) 0;
+    border-block: 1px solid var(--color-line);
+    background: color-mix(in oklab, white 55%, transparent);
+  }
+
+  .lite__title {
+    margin: 0.85rem 0 0;
+    max-width: 16ch;
+    font-size: clamp(1.9rem, 4vw, 3rem);
+  }
+
+  .lite__body {
+    margin: 1.1rem 0 1.75rem;
+    max-width: 36rem;
+    font-size: 1.05rem;
+    line-height: 1.65;
+  }
+
+  .lab-teaser {
+    padding: clamp(3.5rem, 9vw, 6rem) 0 0;
+  }
+
+  .lab-teaser__title {
+    margin: 0.85rem 0 2rem;
+    font-size: clamp(1.7rem, 3.5vw, 2.4rem);
+  }
+
+  .lab-teaser__list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .lab-teaser__item {
+    display: grid;
+    gap: 0.65rem;
+    padding: 1.5rem 0;
+    border-top: 1px solid var(--color-line);
+    text-decoration: none;
+    transition: padding-left 0.35s var(--ease-out);
+  }
+
+  .lab-teaser__item:hover {
+    padding-left: 0.5rem;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .lab-teaser__item:hover {
+      padding-left: 0;
+    }
+  }
+
+  .lab-teaser__name {
+    font-size: clamp(1.4rem, 3vw, 1.9rem);
+  }
+
+  .lab-teaser__summary {
+    font-size: 0.98rem;
+    line-height: 1.5;
+  }
+</style>
